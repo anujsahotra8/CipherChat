@@ -1,0 +1,26 @@
+name: Build CipherChat APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Extract ZIP
+        run: unzip cipherchat.zip -d project
+
+      - name: Locate project
+        run: ls -R project
+
+      - name: Build information
+        run: echo "Project extracted successfully"
